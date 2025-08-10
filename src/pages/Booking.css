@@ -1,0 +1,674 @@
+/* Booking.css - Dynamic Steakhouse Booking Page Styles */
+
+/* Fire and Reservation Animations */
+@keyframes bookingGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(255, 69, 0, 0.4),
+      0 0 40px rgba(255, 140, 0, 0.2),
+      0 0 60px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(255, 69, 0, 0.6),
+      0 0 60px rgba(255, 140, 0, 0.4),
+      0 0 90px rgba(255, 215, 0, 0.2);
+  }
+}
+
+@keyframes formPulse {
+  0%, 100% {
+    transform: scale(1);
+    border-color: rgba(255, 69, 0, 0.3);
+  }
+  50% {
+    transform: scale(1.01);
+    border-color: rgba(255, 69, 0, 0.6);
+  }
+}
+
+@keyframes calendarGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.6);
+  }
+}
+
+@keyframes timeSlotHover {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
+  }
+}
+
+/* Hero Section */
+.booking-hero {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 20, 20, 0.9));
+  overflow: hidden;
+}
+
+.booking-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(255, 69, 0, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+  animation: bookingGlow 6s ease-in-out infinite;
+}
+
+.booking-hero-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  position: relative;
+}
+
+.booking-hero-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: bookingGlow 2s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Booking Form Section */
+.booking-form-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-form-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.03) 0%, transparent 50%);
+}
+
+.booking-form-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(255, 69, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  animation: formPulse 4s ease-in-out infinite;
+}
+
+.booking-form-container:hover {
+  animation: bookingGlow 2s ease-in-out infinite;
+  box-shadow: 0 20px 50px rgba(255, 69, 0, 0.2);
+  border-color: rgba(255, 69, 0, 0.3);
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #333;
+  text-align: center;
+  position: relative;
+}
+
+.form-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: bookingGlow 2s ease-in-out infinite;
+}
+
+.form-description {
+  color: #666;
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.form-label.required::after {
+  content: ' *';
+  color: #ff4500;
+  font-weight: 700;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid rgba(255, 69, 0, 0.2);
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #ff4500;
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+  background: white;
+  transform: translateY(-2px);
+}
+
+.form-select {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid rgba(255, 69, 0, 0.2);
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #ff4500;
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+  background: white;
+  transform: translateY(-2px);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Date and Time Selection */
+.date-time-section {
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.05), rgba(255, 140, 0, 0.02));
+  border-radius: 15px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 69, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.date-time-section:hover {
+  animation: calendarGlow 2s ease-in-out infinite;
+  border-color: rgba(255, 69, 0, 0.3);
+}
+
+.date-time-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.date-time-title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: bookingGlow 2s ease-in-out infinite;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.time-slot {
+  padding: 0.8rem 1rem;
+  border: 2px solid rgba(255, 69, 0, 0.2);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  color: #333;
+}
+
+.time-slot:hover {
+  animation: timeSlotHover 0.6s ease;
+  transform: translateY(-3px) scale(1.05);
+  border-color: #ff4500;
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), rgba(255, 140, 0, 0.05));
+  box-shadow: 0 8px 25px rgba(255, 69, 0, 0.3);
+}
+
+.time-slot.selected {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700);
+  color: white;
+  border-color: #ff4500;
+  animation: bookingGlow 2s ease-in-out infinite;
+  box-shadow: 0 8px 25px rgba(255, 69, 0, 0.4);
+}
+
+.time-slot.disabled {
+  background: rgba(128, 128, 128, 0.1);
+  color: #999;
+  cursor: not-allowed;
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+/* Special Requests */
+.special-requests-section {
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.05), rgba(255, 140, 0, 0.02));
+  border-radius: 15px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 69, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.special-requests-section:hover {
+  animation: calendarGlow 2s ease-in-out infinite;
+  border-color: rgba(255, 69, 0, 0.3);
+}
+
+.requests-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.requests-title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: bookingGlow 2s ease-in-out infinite;
+}
+
+.request-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.request-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid rgba(255, 69, 0, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.request-option:hover {
+  animation: timeSlotHover 0.6s ease;
+  transform: translateY(-2px);
+  border-color: #ff4500;
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), rgba(255, 140, 0, 0.05));
+  box-shadow: 0 6px 20px rgba(255, 69, 0, 0.3);
+}
+
+.request-option.selected {
+  background: linear-gradient(45deg, rgba(255, 69, 0, 0.1), rgba(255, 140, 0, 0.05));
+  border-color: #ff4500;
+  animation: bookingGlow 2s ease-in-out infinite;
+  box-shadow: 0 6px 20px rgba(255, 69, 0, 0.3);
+}
+
+.request-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #ff4500;
+  cursor: pointer;
+}
+
+.request-label {
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: bookingGlow 3s ease-in-out infinite;
+}
+
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-button:hover::before {
+  left: 100%;
+}
+
+.submit-button:hover {
+  animation: timeSlotHover 0.6s ease;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(255, 69, 0, 0.4);
+}
+
+.submit-button:disabled {
+  background: rgba(128, 128, 128, 0.5);
+  cursor: not-allowed;
+  animation: none;
+}
+
+/* Booking Info Section */
+.booking-info-section {
+  background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-info-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.05) 0%, transparent 50%);
+}
+
+.info-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.info-description {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.info-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.info-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(255, 69, 0, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+}
+
+.info-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: bookingGlow 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover .info-icon {
+  animation: bookingGlow 1s ease-in-out infinite;
+  transform: scale(1.2);
+}
+
+.info-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.info-card-text {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Success Modal */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.success-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 2rem;
+  position: relative;
+  animation: scaleIn 0.3s ease;
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  animation: successGlow 2s ease-in-out infinite;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #22c55e;
+  margin-bottom: 1rem;
+  animation: successGlow 2s ease-in-out infinite;
+}
+
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.success-button {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.success-button:hover {
+  animation: timeSlotHover 0.6s ease;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .booking-form-container {
+    padding: 2rem;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .request-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .success-content {
+    padding: 2rem;
+    margin: 1rem;
+  }
+}
+
+/* Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+  .booking-form-container {
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+    color: white;
+  }
+  
+  .form-title,
+  .form-label {
+    color: white;
+  }
+  
+  .form-description {
+    color: #ccc;
+  }
+  
+  .form-input,
+  .form-select {
+    background: rgba(40, 40, 40, 0.9);
+    color: white;
+    border-color: rgba(255, 69, 0, 0.3);
+  }
+  
+  .time-slot,
+  .request-option {
+    background: rgba(40, 40, 40, 0.9);
+    color: white;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .submit-button {
+    background: linear-gradient(45deg, #ff0000, #ff6600);
+  }
+  
+  .time-slot.selected,
+  .request-option.selected {
+    background: linear-gradient(45deg, #ff0000, #ff6600);
+  }
+} 

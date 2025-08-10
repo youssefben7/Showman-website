@@ -1,0 +1,638 @@
+/* About.css - Dynamic Steakhouse About Page Styles */
+
+/* Fire and Story Animations */
+@keyframes storyGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(255, 69, 0, 0.4),
+      0 0 40px rgba(255, 140, 0, 0.2),
+      0 0 60px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(255, 69, 0, 0.6),
+      0 0 60px rgba(255, 140, 0, 0.4),
+      0 0 90px rgba(255, 215, 0, 0.2);
+  }
+}
+
+@keyframes chefPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1) contrast(1);
+  }
+  50% {
+    transform: scale(1.02);
+    filter: brightness(1.1) contrast(1.1);
+  }
+}
+
+@keyframes experienceGlow {
+  0%, 100% {
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), rgba(255, 140, 0, 0.05));
+  }
+  50% {
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.2), rgba(255, 140, 0, 0.1));
+  }
+}
+
+@keyframes timelineGlow {
+  0%, 100% {
+    border-color: rgba(255, 69, 0, 0.3);
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.2);
+  }
+  50% {
+    border-color: rgba(255, 69, 0, 0.6);
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.4);
+  }
+}
+
+@keyframes skillBarFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--skill-level);
+  }
+}
+
+/* Hero Section */
+.about-hero {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 20, 20, 0.9));
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(255, 69, 0, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+  animation: storyGlow 6s ease-in-out infinite;
+}
+
+.about-hero-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  position: relative;
+}
+
+.about-hero-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: storyGlow 2s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Chef Story Section */
+.chef-story-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  position: relative;
+  overflow: hidden;
+}
+
+.chef-story-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.03) 0%, transparent 50%);
+}
+
+.chef-image-container {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.chef-image-container:hover {
+  transform: scale(1.02);
+}
+
+.chef-image {
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  animation: chefPulse 4s ease-in-out infinite;
+}
+
+.chef-image:hover {
+  box-shadow: 0 30px 60px rgba(255, 69, 0, 0.3);
+  animation: chefPulse 2s ease-in-out infinite;
+}
+
+.chef-image-border {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff4500, #ff8c00, #ffd700);
+  border-radius: 20px;
+  z-index: -1;
+  animation: storyGlow 3s ease-in-out infinite;
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+}
+
+.story-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #333;
+  position: relative;
+}
+
+.story-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  animation: storyGlow 2s ease-in-out infinite;
+}
+
+.story-text {
+  color: #666;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.story-highlight {
+  color: #ff4500;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+}
+
+/* Experience Section */
+.experience-section {
+  background: linear-gradient(135deg, rgba(248, 249, 250, 0.95), rgba(233, 236, 239, 0.95));
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 69, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 140, 0, 0.03) 0%, transparent 50%);
+}
+
+.experience-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 69, 0, 0.1);
+  position: relative;
+  z-index: 2;
+  animation: experienceGlow 4s ease-in-out infinite;
+}
+
+.experience-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(255, 69, 0, 0.3);
+  border-color: rgba(255, 69, 0, 0.3);
+  animation: storyGlow 2s ease-in-out infinite;
+}
+
+.experience-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: chefPulse 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.experience-card:hover .experience-icon {
+  animation: chefPulse 1s ease-in-out infinite;
+  transform: scale(1.2);
+}
+
+.experience-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ff4500;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+}
+
+.experience-label {
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Timeline Section */
+.timeline-section {
+  background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.05) 0%, transparent 50%);
+}
+
+.timeline-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.timeline-description {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #ff4500, #ff8c00, #ffd700);
+  transform: translateX(-50%);
+  animation: timelineGlow 3s ease-in-out infinite;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  width: 45%;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+  left: 55%;
+  text-align: left;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700);
+  border-radius: 50%;
+  animation: storyGlow 2s ease-in-out infinite;
+}
+
+.timeline-item:nth-child(odd)::before {
+  right: -60px;
+}
+
+.timeline-item:nth-child(even)::before {
+  left: -60px;
+}
+
+.timeline-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255, 69, 0, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+}
+
+.timeline-year {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.timeline-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Skills Section */
+.skills-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.03) 0%, transparent 50%);
+}
+
+.skills-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.skills-description {
+  color: #666;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.skill-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 69, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.skill-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255, 69, 0, 0.2);
+  border-color: rgba(255, 69, 0, 0.3);
+  animation: storyGlow 2s ease-in-out infinite;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.skill-item:hover .skill-name {
+  color: #ff4500;
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+}
+
+.skill-percentage {
+  font-weight: 700;
+  color: #ff4500;
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+}
+
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 69, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700);
+  border-radius: 4px;
+  transition: width 2s ease;
+  animation: skillBarFill 2s ease-out;
+  box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+}
+
+/* Philosophy Section */
+.philosophy-section {
+  background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 140, 0, 0.05) 0%, transparent 50%);
+}
+
+.philosophy-title {
+  background: linear-gradient(45deg, #ff4500, #ff8c00, #ffd700, #ff4500);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.philosophy-description {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.philosophy-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.philosophy-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(255, 69, 0, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+}
+
+.philosophy-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: chefPulse 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.philosophy-card:hover .philosophy-icon {
+  animation: chefPulse 1s ease-in-out infinite;
+  transform: scale(1.2);
+}
+
+.philosophy-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.philosophy-card-text {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .timeline-container::before {
+    left: 20px;
+  }
+  
+  .timeline-item {
+    width: calc(100% - 50px);
+    left: 50px !important;
+    text-align: left !important;
+  }
+  
+  .timeline-item::before {
+    left: -45px !important;
+  }
+  
+  .experience-card {
+    padding: 1.5rem;
+  }
+  
+  .skill-item {
+    padding: 1rem;
+  }
+}
+
+/* Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+  .chef-story-section,
+  .experience-section,
+  .skills-section {
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+    color: white;
+  }
+  
+  .story-title,
+  .skill-name {
+    color: white;
+  }
+  
+  .story-text,
+  .experience-label,
+  .skills-description {
+    color: #ccc;
+  }
+  
+  .experience-card,
+  .skill-item {
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(60, 60, 60, 0.95));
+    color: white;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .story-title::after,
+  .timeline-container::before,
+  .skill-progress {
+    background: linear-gradient(90deg, #ff0000, #ff6600);
+  }
+  
+  .experience-number,
+  .skill-percentage {
+    color: #ff0000;
+  }
+} 
